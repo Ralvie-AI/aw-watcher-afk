@@ -3,9 +3,11 @@ import os
 import platform
 from datetime import datetime, timedelta, timezone
 from time import sleep
+from urllib.parse import urlparse
 
 import win32gui
 
+from sd_core.server_discovery import get_active_server_url
 from sd_client import ActivityWatchClient
 from sd_core.models import Event
 from sd_core.const import LOGGING_VERBOSE
@@ -99,6 +101,13 @@ class AFKWatcher:
         self.settings = Settings(
             load_config(testing), timeout=args.timeout, poll_time=args.poll_time
         )
+
+        if args.port is None:
+            active_url = get_active_server_url()
+            if active_url:
+                parsed = urlparse(active_url)
+                args.host = parsed.hostname or "127.0.0.1"
+                args.port = parsed.port
 
         self.client = ActivityWatchClient(
             "sd-watcher-afk", host=args.host, port=args.port, testing=testing
