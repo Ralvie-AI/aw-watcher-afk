@@ -62,8 +62,7 @@ exe = EXE(
    contents_directory=".",
    debug=False,
    strip=False,
-   upx=False,
-   console=True,
+    console=True,
    upx_exclude=[
       '_uuid.pyd',
       'vcruntime140.dll',
@@ -78,6 +77,5 @@ coll = COLLECT(
    a.zipfiles,
    a.datas,
    strip=False,
-   upx=False,
    name='sd-watcher-afk'
 )
